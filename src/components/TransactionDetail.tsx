@@ -84,7 +84,7 @@ export function TransactionDetail({ transaction, onClose, onUpdated, onProcessin
         </div>
 
         {/* Details grid */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[
             { label: "Email", value: transaction.customerEmail },
             { label: "Date", value: formatDate(transaction.createdAt) },
@@ -144,7 +144,7 @@ export function TransactionDetail({ transaction, onClose, onUpdated, onProcessin
               <p className="text-sm text-slate-300">
                 Confirm <strong>{confirmAction}</strong> for <strong>{transaction.id}</strong>?
               </p>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <button
                   onClick={handleConfirm}
                   disabled={loading}
@@ -169,7 +169,7 @@ export function TransactionDetail({ transaction, onClose, onUpdated, onProcessin
               </div>
             </div>
           ) : (
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               {actions.map((action) => (
                 <button
                   key={action}

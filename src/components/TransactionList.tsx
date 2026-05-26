@@ -23,16 +23,16 @@ export function TransactionList({ transactions, selectedId, onSelect, processing
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+      <table className="w-full min-w-[900px] text-sm">
         <thead>
           <tr className="border-b border-slate-700/60 text-xs uppercase tracking-wider text-slate-500">
-            <th className="text-left py-3 px-4 font-medium">Transaction</th>
-            <th className="text-left py-3 px-4 font-medium">Customer</th>
-            <th className="text-left py-3 px-4 font-medium">Amount</th>
-            <th className="text-left py-3 px-4 font-medium">Type</th>
-            <th className="text-left py-3 px-4 font-medium">Status</th>
-            <th className="text-left py-3 px-4 font-medium">Risk</th>
-            <th className="text-left py-3 px-4 font-medium">Date</th>
+            <th className="text-left py-3 px-3 sm:px-4 font-medium whitespace-nowrap">Transaction ID</th>
+            <th className="text-left py-3 px-3 sm:px-4 font-medium whitespace-nowrap">Customer</th>
+            <th className="text-left py-3 px-3 sm:px-4 font-medium whitespace-nowrap">Amount</th>
+            <th className="text-left py-3 px-3 sm:px-4 font-medium whitespace-nowrap">Type</th>
+            <th className="text-left py-3 px-3 sm:px-4 font-medium whitespace-nowrap">Status</th>
+            <th className="text-left py-3 px-3 sm:px-4 font-medium whitespace-nowrap">Risk</th>
+            <th className="text-left py-3 px-3 sm:px-4 font-medium whitespace-nowrap">Date</th>
           </tr>
         </thead>
         <tbody>
@@ -49,7 +49,7 @@ export function TransactionList({ transactions, selectedId, onSelect, processing
                   ${isProcessing ? "opacity-60" : ""}
                 `}
               >
-                <td className="py-3 px-4">
+                <td className="py-3 px-3 sm:px-4 whitespace-nowrap">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs text-slate-400">{txn.id}</span>
                     {isProcessing && (
@@ -57,26 +57,26 @@ export function TransactionList({ transactions, selectedId, onSelect, processing
                     )}
                   </div>
                 </td>
-                <td className="py-3 px-4">
+                <td className="py-3 px-3 sm:px-4 whitespace-nowrap">
                   <span className="text-slate-200 font-medium">{txn.customerName}</span>
                 </td>
-                <td className="py-3 px-4">
+                <td className="py-3 px-3 sm:px-4 whitespace-nowrap">
                   <span className="font-semibold text-slate-100">{formatAmount(txn.amount, txn.currency)}</span>
                 </td>
-                <td className="py-3 px-4">
+                <td className="py-3 px-3 sm:px-4 whitespace-nowrap">
                   <span className="capitalize text-slate-400">{txn.type}</span>
                 </td>
-                <td className="py-3 px-4">
+                <td className="py-3 px-3 sm:px-4 whitespace-nowrap">
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border capitalize ${getStatusBadge(txn.status)}`}>
                     {txn.status}
                   </span>
                 </td>
-                <td className="py-3 px-4">
+                <td className="py-3 px-3 sm:px-4 whitespace-nowrap">
                   <span className={`font-bold text-sm ${getRiskColor(txn.riskScore)}`}>
                     {txn.riskScore}
                   </span>
                 </td>
-                <td className="py-3 px-4">
+                <td className="py-3 px-3 sm:px-4 whitespace-nowrap">
                   <span className="text-slate-500 text-xs">{formatDate(txn.createdAt)}</span>
                 </td>
               </tr>
